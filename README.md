@@ -69,6 +69,75 @@ OPENCODE_INSTALL_DIR=/usr/local/bin curl -fsSL https://opencode.ai/install | bas
 XDG_BIN_DIR=$HOME/.local/bin curl -fsSL https://opencode.ai/install | bash
 ```
 
+#### System-wide (Root Level) Installation
+
+Install OpenCode system-wide so all users on the machine can access it. Requires administrator privileges.
+
+**Using the install script:**
+
+```bash
+# Install to /usr/local/bin (recommended for system-wide)
+sudo OPENCODE_INSTALL_DIR=/usr/local/bin bash -c 'curl -fsSL https://opencode.ai/install | bash'
+
+# Or download and install manually
+curl -fsSL https://opencode.ai/install -o install.sh
+sudo OPENCODE_INSTALL_DIR=/usr/local/bin bash install.sh
+rm install.sh
+```
+
+**Using package managers (automatically system-wide):**
+
+```bash
+# macOS/Linux - Homebrew (recommended)
+brew install anomalyco/tap/opencode
+
+# Arch Linux
+sudo paru -S opencode-bin
+
+# Windows (run as Administrator)
+choco install opencode
+```
+
+#### User Level Installation
+
+Install OpenCode for the current user only. No administrator privileges required.
+
+```bash
+# Default installation (installs to ~/.opencode/bin)
+curl -fsSL https://opencode.ai/install | bash
+
+# Install to ~/.local/bin (XDG standard)
+XDG_BIN_DIR=$HOME/.local/bin curl -fsSL https://opencode.ai/install | bash
+
+# Install to ~/bin
+OPENCODE_INSTALL_DIR=$HOME/bin curl -fsSL https://opencode.ai/install | bash
+
+# Using npm/bun (installs to user's global node_modules)
+npm i -g opencode-ai@latest
+bun add -g opencode-ai@latest
+```
+
+> [!NOTE]
+> After user-level installation, ensure the install directory is in your `PATH`:
+> ```bash
+> # Add to ~/.bashrc or ~/.zshrc
+> export PATH="$HOME/.local/bin:$PATH"
+> # or
+> export PATH="$HOME/.opencode/bin:$PATH"
+> ```
+
+#### Root vs User Level: Which to Choose?
+
+| Aspect | Root Level (`/usr/local/bin`) | User Level (`~/.local/bin`) |
+| ------ | ----------------------------- | --------------------------- |
+| **Access** | All users on the system | Current user only |
+| **Install/Update** | Requires `sudo` | No `sudo` needed |
+| **Best for** | Shared servers, multi-user systems | Personal machines, development |
+| **Runtime permissions** | Runs as executing user | Runs as executing user |
+
+> [!TIP]
+> Runtime permissions are the same regardless of installation location. OpenCode always runs with the permissions of the user who executes it, not the user who installed it.
+
 ### Agents
 
 OpenCode includes two built-in agents you can switch between with the `Tab` key.
